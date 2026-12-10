@@ -14,14 +14,6 @@ jobs:
     permissions:
       contents: write
     steps:
-      - name: Generate snake animation SVG
-        uses: Platane/snk@v3
-        with:
-          github_user_name: Pedroveras-dev
-          outputs: |
-            dist/github-contribution-grid-snake.svg
-            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-
       # Cards do github-readme-stats gerados aqui mesmo, sem depender de
       # instância pública na Vercel (que vive estourando o rate limit).
       - name: Generate stats card
@@ -53,11 +45,21 @@ jobs:
         run: |
           base="https://raw.githubusercontent.com/${{ github.repository }}/output"
           if [ "${{ steps.stats.outcome }}" != "success" ]; then
-            curl -fsSL "$base/stats.svg" -o dist/stats.svg || echo "stats.svg anterior não encontrado"
+            curl -fsSL --create-dirs "$base/stats.svg" -o dist/stats.svg || echo "stats.svg anterior não encontrado"
           fi
           if [ "${{ steps.toplangs.outcome }}" != "success" ]; then
-            curl -fsSL "$base/top-langs.svg" -o dist/top-langs.svg || echo "top-langs.svg anterior não encontrado"
+            curl -fsSL --create-dirs "$base/top-langs.svg" -o dist/top-langs.svg || echo "top-langs.svg anterior não encontrado"
           fi
+
+      # A cobrinha roda em Docker como root e cria dist/ como root; por isso os
+      # cards são gerados antes dela, quando dist/ ainda pertence ao runner.
+      - name: Generate snake animation SVG
+        uses: Platane/snk@v3
+        with:
+          github_user_name: Pedroveras-dev
+          outputs: |
+            dist/github-contribution-grid-snake.svg
+            dist/github-contribution-grid-snake-dark.svg?palette=github-dark
 
       - name: Push output to output branch
         uses: crazy-max/ghaction-github-pages@v4
