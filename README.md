@@ -44,9 +44,9 @@ lugar na Superliga X, torneio universitário nacional.
 
 <p>
   <img align="left" alt="GitHub Stats" height="200" style="padding-right: 10px;"
-    src="https://github-readme-stats-two-omega-43.vercel.app/api?username=Pedroveras-dev&show_icons=true&locale=pt-br&hide=contribs&cache_seconds=21600&bg_color=000000&title_color=6A0DAD&text_color=ffffff&icon_color=6A0DAD&border_color=6A0DAD&ring_color=6A0DAD" />
+    src="https://raw.githubusercontent.com/Pedroveras-dev/Pedroveras-dev/output/stats.svg" />
   <img align="left" alt="Top Langs" height="200"
-    src="https://github-readme-stats-two-omega-43.vercel.app/api/top-langs/?username=Pedroveras-dev&layout=compact&langs_count=8&bg_color=000000&title_color=6A0DAD&text_color=ffffff&icon_color=6A0DAD&border_color=6A0DAD&ring_color=6A0DAD" />
+    src="https://raw.githubusercontent.com/Pedroveras-dev/Pedroveras-dev/output/top-langs.svg" />
 </p>
 <br/>
 <br/>

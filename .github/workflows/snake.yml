@@ -1,4 +1,4 @@
-name: Generate Snake Animation
+name: Generate Profile Assets (snake + stats)
 
 on:
   schedule:
@@ -21,6 +21,43 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      # Cards do github-readme-stats gerados aqui mesmo, sem depender de
+      # instância pública na Vercel (que vive estourando o rate limit).
+      - name: Generate stats card
+        id: stats
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: stats
+          options: username=Pedroveras-dev&show_icons=true&locale=pt-br&hide=contribs&bg_color=000000&title_color=6A0DAD&text_color=ffffff&icon_color=6A0DAD&border_color=6A0DAD&ring_color=6A0DAD
+          path: dist/stats.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      - name: Generate top languages card
+        id: toplangs
+        continue-on-error: true
+        uses: stats-organization/github-readme-stats-action@v2
+        with:
+          card: top-langs
+          options: username=Pedroveras-dev&layout=compact&langs_count=8&locale=pt-br&bg_color=000000&title_color=6A0DAD&text_color=ffffff&icon_color=6A0DAD&border_color=6A0DAD&ring_color=6A0DAD
+          path: dist/top-langs.svg
+          token: ${{ secrets.GITHUB_TOKEN }}
+          fail_on_error: true
+
+      # Se algum card falhar (ex.: API fora do ar), reaproveita a última versão
+      # boa da branch "output" em vez de publicar um card de erro ou apagar o arquivo.
+      - name: Keep previous cards on failure
+        if: steps.stats.outcome != 'success' || steps.toplangs.outcome != 'success'
+        run: |
+          base="https://raw.githubusercontent.com/${{ github.repository }}/output"
+          if [ "${{ steps.stats.outcome }}" != "success" ]; then
+            curl -fsSL "$base/stats.svg" -o dist/stats.svg || echo "stats.svg anterior não encontrado"
+          fi
+          if [ "${{ steps.toplangs.outcome }}" != "success" ]; then
+            curl -fsSL "$base/top-langs.svg" -o dist/top-langs.svg || echo "top-langs.svg anterior não encontrado"
+          fi
 
       - name: Push output to output branch
         uses: crazy-max/ghaction-github-pages@v4
